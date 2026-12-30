@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkçe tahtası</title>
+<meta name="description" content="Türkçe derslerinin günlük tahta fotoğrafları, konuları ve ödevleri.">
+<meta name="theme-color" content="#1d4a3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4a3c'/%3E%3Cpath d='M8 10h16M16 10v14' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1><a href="#">Türkçe tahtası</a></h1>
+  <div class="row">
+    <button id="add" class="main" hidden>Ders ekle</button>
+    <button id="auth" class="quiet">Öğretmen girişi</button>
+  </div>
+</header>
+
+<main>
+  <section id="lesson" class="band" aria-live="polite">
+    <div id="board"></div>
+    <div id="info"></div>
+  </section>
+
+  <section id="archive" class="band">
+    <div id="cal">
+      <div class="row between">
+        <button id="prev" class="sq" aria-label="Önceki ay">‹</button>
+        <h2 id="month"></h2>
+        <button id="next" class="sq" aria-label="Sonraki ay">›</button>
+      </div>
+      <div id="days"></div>
+    </div>
+    <div id="past">
+      <h2>Geçmiş dersler</h2>
+      <input id="q" type="search" placeholder="Konu, not veya ödev ara" aria-label="Derslerde ara">
+      <ul id="list"></ul>
+      <button id="more" class="line" hidden>Daha fazla göster</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="login">
+  <form id="loginForm">
+    <h2>Öğretmen girişi</h2>
+    <p>Dersleri görmek için giriş gerekmez. Giriş yalnızca fotoğraf eklemek içindir.</p>
+    <label for="email">E-posta</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="pass">Şifre</label>
+    <input id="pass" type="password" autocomplete="current-password" required>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="main">Giriş yap</button><button type="button" class="line" data-close>Vazgeç</button></div>
+  </form>
+</dialog>
+
+<dialog id="edit">
+  <form id="editForm">
+    <h2>Dersi kaydet</h2>
+    <label for="date">Ders günü</label>
+    <input id="date" type="date" required>
+    <p id="dateNote" class="hint"></p>
+    <label for="files">Tahta fotoğrafları</label>
+    <input id="files" type="file" accept="image/*" multiple>
+    <div id="thumbs"></div>
+    <label for="topic">Konu</label>
+    <input id="topic" maxlength="120" required placeholder="Örneğin: Fiilimsiler">
+    <label for="notes">Ders notu</label>
+    <textarea id="notes" rows="3" maxlength="4000"></textarea>
+    <label for="hw">Ödev</label>
+    <textarea id="hw" rows="2" maxlength="2000"></textarea>
+    <p class="err" role="alert"></p>
+    <div class="row"><button id="save" class="main">Kaydet</button><button type="button" class="line" data-close>Vazgeç</button></div>
+  </form>
+</dialog>
+
+<dialog id="zoom" aria-label="Tahta fotoğrafı">
+  <button data-close class="main">Kapat</button>
+  <div><img id="zoomImg" alt=""></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
