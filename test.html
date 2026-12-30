@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Bağlantı testi</title>
+<style>body{margin:0;padding:20px;font:17px/1.5 sans-serif;background:#fff;color:#14251f}li{margin:8px 0;overflow-wrap:anywhere}small{overflow-wrap:anywhere}</style></head>
+<body><h1>Bağlantı testi</h1><p id="s">Test ediliyor…</p><ol id="o"></ol><small id="u"></small>
+<script src="config.js?v=2"></script><script src="vendor/supabase.js"></script>
+<script>
+(async () => {
+  const U = TAHTA_CONFIG.SUPABASE_URL, K = TAHTA_CONFIG.SUPABASE_ANON_KEY, T = "/rest/v1/tahta_dersler?select=tarih";
+  const f = (u, o = {}) => fetch(u, { cache: "no-store", signal: AbortSignal.timeout(15000), ...o }).then((r) => r.type === "opaque" ? "ulaşıldı" : "yanıt " + r.status);
+  const tests = [
+    ["Başka site (GitHub)", () => f("https://api.github.com/zen")],
+    ["Sunucuya basit istek", () => f(U + "/auth/v1/health", { mode: "no-cors" })],
+    ["Dersler, anahtar adreste", () => f(U + T + "&apikey=" + K)],
+    ["Dersler, anahtar başlıkta", () => f(U + T, { headers: { apikey: K } })],
+    ["Giriş sunucusu", () => f(U + "/auth/v1/settings", { headers: { apikey: K } })],
+    ["Sitenin kendi yöntemi", async () => {
+      const { error } = await supabase.createClient(U, K, { auth: { storageKey: "test", persistSession: false } }).from("tahta_dersler").select("tarih");
+      if (error) throw error; return "tamam"; }],
+  ];
+  let bad = 0;
+  for (const [name, run] of tests) {
+    const li = document.createElement("li"), t = performance.now(); let r;
+    try { r = "✓ " + await run(); } catch (e) { bad++; r = "✗ " + (e.message || e); }
+    li.textContent = `${name}: ${r} (${Math.round(performance.now() - t)} ms)`;
+    document.getElementById("o").append(li);
+  }
+  document.getElementById("s").textContent = bad ? `Bitti: ${bad} sorun var. Bu ekranın görüntüsünü gönder.` : "Bitti: hepsi çalışıyor.";
+  document.getElementById("u").textContent = new URL(U).host + " · " + navigator.userAgent;
+})();
+</script></body></html>
