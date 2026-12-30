@@ -28,7 +28,7 @@
     if (/invalid login/i.test(m)) return "E-posta veya şifre yanlış.";
     if (/not confirmed/i.test(m)) return "Bu hesap Supabase'de henüz onaylanmamış.";
     if (/row-level security|unauthorized|42501/i.test(m + e?.code)) return "Bu hesabın ders ekleme izni yok.";
-    if (/fetch|network/i.test(m)) return "Bağlantı kurulamadı. İnterneti kontrol edip yeniden dene.";
+    if (/fetch|network|load failed|timed out/i.test(m)) return "Veritabanına ulaşılamadı. Bu ağ siteyi engelliyor olabilir; başka bir ağda veya mobil veriyle dene.";
     return m;
   }
 
